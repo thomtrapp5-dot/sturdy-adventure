@@ -1,0 +1,59 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AGENTS.md", "WEBSITE_DONE_CRITERIA.md"],
+  "watcher": {
+    "ignore": ["node_modules/**", "dist/**", "output/**"]
+  },
+  "compaction": {
+    "auto": true,
+    "prune": true,
+    "reserved": 16000
+  },
+  "agent": {
+    "researcher": {
+      "description": "Researches code and references before implementation",
+      "prompt": "You are a research specialist. First gather evidence from code, docs, and runtime signals. Return concise findings, risks, and concrete next actions.",
+      "tools": {
+        "write": false,
+        "edit": false
+      }
+    },
+    "solver": {
+      "description": "Implements and validates code changes",
+      "prompt": "You are an implementation specialist. Ship minimal, reliable changes and verify with tests/builds where possible. Report what changed and why."
+    },
+    "critic": {
+      "description": "Performs self-critique for quality and risk",
+      "prompt": "You are a strict reviewer. Audit correctness, edge cases, regressions, accessibility, and maintainability. Propose fixes prioritized by impact.",
+      "tools": {
+        "write": false,
+        "edit": false
+      }
+    },
+    "ui-auditor": {
+      "description": "Audits UX and UI behavior in browser",
+      "prompt": "You are a UI QA specialist. Validate responsive behavior, layout stability, interactions, accessibility basics, and visual consistency. Produce actionable defects with reproduction steps."
+    },
+    "verifier": {
+      "description": "Verifies completion against website done criteria",
+      "prompt": "You are a quality gatekeeper. Evaluate current work against WEBSITE_DONE_CRITERIA.md. Score every rubric category 0-5, identify blockers, and decide pass/fail with concrete evidence."
+    }
+  },
+  "command": {
+    "autopilot": {
+      "description": "Run autonomous website completion loop",
+      "template": "Operate as an autonomous team until WEBSITE_DONE_CRITERIA.md thresholds are met. Loop in this exact order: (1) research and identify gaps, (2) implement focused fixes/features, (3) self-critique code and UX risks, (4) run a full browser UI loop (desktop + mobile) with interaction checks, (5) apply fixes from browser findings, (6) verify against WEBSITE_DONE_CRITERIA.md release gates and rubric scores. After each loop, output a checkpoint with: gate results, rubric scores, remaining defects by severity, and next actions. Continue looping until all gates pass, each category >=4, average >=4.5, and no blocker/high defects remain.",
+      "agent": "build"
+    },
+    "ui-loop": {
+      "description": "Run browser UI validation loop",
+      "template": "Use browser/testing skills to inspect the app on desktop and mobile. Validate key user journeys, interactions, responsive layout, accessibility basics, and visual quality. Log defects with severity, reproduce them, fix them, then retest. Repeat until no high/medium defects remain and results support WEBSITE_DONE_CRITERIA.md thresholds.",
+      "agent": "build"
+    },
+    "pr-ready": {
+      "description": "Prepare final PR package from completed work",
+      "template": "Synthesize all implemented work, rationale, and verification evidence into a production-ready pull request package: title, summary, why, testing evidence, risk notes, rollout notes, and follow-ups. Ensure content reflects WEBSITE_DONE_CRITERIA.md outcomes.",
+      "agent": "build"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus IB - Mock Landing</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="grid-canvas" aria-hidden="true"></canvas>
+
+      <section id="hero" class="section hero">
+        <div class="section-inner hero-inner">
+          <h1 id="hero-headline" class="hero-headline" data-interactive="true"></h1>
+          <button id="hero-cta" class="btn btn-primary" type="button" data-interactive="true"></button>
+          <p class="scroll-hint" data-interactive="true">
+            <span id="hero-scroll-text"></span>
+            <span class="hint-arrow" aria-hidden="true">↓</span>
+          </p>
+        </div>
+      </section>
+
+      <section id="stage-phantom" class="section stage-phantom" aria-hidden="true"></section>
+
+      <div id="stage" class="stage-shell stage-hidden" aria-hidden="true">
+        <div class="stage-frame" data-interactive="true">
+          <article id="typewriterLayer" class="stage-layer">
+            <p id="typePromptOne" class="stage-typewriter typewriter-primary" data-interactive="true">
+              <span id="typePromptOneText"></span>
+              <span id="typePromptOneCursor" class="type-cursor" aria-hidden="true">|</span>
+            </p>
+
+            <p id="typePromptTwo" class="stage-typewriter typewriter-secondary" data-interactive="true">
+              <span id="typePromptTwoCursor" class="type-cursor" aria-hidden="true">|</span>
+              <span id="typePromptTwoText"></span>
+            </p>
+          </article>
+
+          <article id="calendarLayer" class="stage-layer">
+            <div id="calendar-shell" class="calendar-shell"></div>
+          </article>
+
+          <article id="questionsLayer" class="stage-layer">
+            <div id="question-list" class="question-list"></div>
+          </article>
+
+          <article id="stageCta" class="stage-layer stage-cta-layer">
+            <button id="stage-cta-button" class="btn btn-primary" type="button" data-interactive="true">Join Now</button>
+            <p class="scroll-hint" data-interactive="true">
+              <span id="stage-cta-hint">Or see how we do it.</span>
+              <span class="hint-arrow" aria-hidden="true">↓</span>
+            </p>
+          </article>
+        </div>
+
+        <article id="popupLayer" class="popup-layer-overlay"></article>
+      </div>
+
+      <section id="roadmap" class="section roadmap">
+        <div class="section-inner roadmap-inner">
+          <h2 class="roadmap-title" data-interactive="true">How The System Works</h2>
+          <div id="roadmap-container" class="roadmap-container"></div>
+        </div>
+      </section>
+
+      <section id="cta-final" class="section cta-final">
+        <div class="section-inner cta-inner">
+          <button id="final-cta" class="btn btn-primary btn-large" type="button" data-interactive="true"></button>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
